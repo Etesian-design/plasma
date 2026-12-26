@@ -42,5 +42,9 @@ keys "move 520 240" "click" "sleep 2"
 expect_has "the person opens a new mail to her in Thunderbird" "$(cat /out/thunderbird-calls.txt)" "-compose to='Aino Virtanen <aino@example.org>'"
 keys "down LEFTMETA" "tap SPACE" "up LEFTMETA" "sleep 1.5" "tap A" "tap I" "tap N" "tap O" "sleep 2" "move 520 314" "click" "sleep 2"
 expect_has "her mail, under Mail, opens in Thunderbird" "$(cat /out/thunderbird-calls.txt)" "mid:3@example.org"
+# The Overview (Super) finds the same.
+rm -f /out/thunderbird-calls.txt
+keys "tap LEFTMETA" "sleep 2" "tap A" "tap I" "tap N" "tap O" "sleep 2" "shot overview-thunderbird" "move 1150 205" "click" "sleep 2"
+expect_has "the Overview finds the person too" "$(cat /out/thunderbird-calls.txt 2>/dev/null)" "-compose to='Aino Virtanen <aino@example.org>'"
 # The reader itself, against made-up profiles (look/mail/test/thunderbird.cpp): headers, flags, accounts, search.
 /deco/mail/etesian-mail-thunderbird-test >>/out/result.txt 2>/out/thunderbird-test.log || true
